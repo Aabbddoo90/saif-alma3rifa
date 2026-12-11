@@ -3,6 +3,15 @@
 ## Direction
 Build an original Arabic-first knowledge competition game inspired by the gameplay category of the Google Play game “Qorsan Al-Maarefa” (Pirate of Knowledge), without copying its code, assets, branding, or exact content.
 
+## Confirmed feature direction (match the reference game's gameplay category)
+- Knowledge competition against online players in real time.
+- Knowledge, speed, and strategic planning are core to matches.
+- Daily and weekly competitive leaderboards.
+- Gold and rewards.
+- Village progression, including a castle and buildings/statues.
+- Clans, treasure collection, tournaments, achievements, and player profiles.
+- Suggestion flow for players to propose questions (with moderation and answer validation).
+
 ## Confirmed feature direction
 - Live multiplayer matches against real players.
 - Multiple-choice knowledge questions.
