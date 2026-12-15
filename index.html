@@ -1,26 +1,114 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>سيف المعرفة | نموذج أولي</title>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10182a"><title>قرصان المعرفة | معركة الأقاليم</title>
 <style>
-:root{--bg:#101827;--panel:#1b2940;--gold:#f6c453;--cyan:#64d9e8;--text:#f5f7fb;--muted:#aab7ca;--green:#6ee7a8;--red:#ff7c86}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#263858,var(--bg) 65%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px clamp(12px,4vw,36px);border-bottom:1px solid #ffffff18;background:#0c1424aa;position:sticky;top:0}.brand{font-weight:900;font-size:clamp(18px,3vw,26px);color:var(--gold)}.wallet{background:#3b2e19;border:1px solid #a77b2a;border-radius:30px;padding:8px 14px;color:#ffe19a;font-weight:bold}main{max-width:950px;margin:auto;padding:22px 14px}.intro{text-align:center;margin:18px 0 25px}.intro h1{font-size:clamp(26px,5vw,40px);margin:0 0 8px}.intro p{color:var(--muted);margin:0}.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0}.tabs button,.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:bold;cursor:pointer;background:#2c3b56;color:white}.tabs button.active,.btn.primary{background:linear-gradient(135deg,#f6c453,#e59b2f);color:#201707}.card{background:linear-gradient(145deg,#1e2d46,#172236);border:1px solid #ffffff18;border-radius:20px;padding:clamp(16px,3vw,26px);box-shadow:0 12px 30px #0003;margin:12px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{text-align:center;background:#ffffff08;border-radius:14px;padding:14px}.stat strong{display:block;font-size:24px;color:var(--gold)}.stat span{font-size:13px;color:var(--muted)}#game{display:none}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted)}.timer{font-size:24px;color:var(--cyan);font-weight:bold}.progress{height:7px;background:#ffffff12;border-radius:8px;overflow:hidden;margin:15px 0}.progress div{height:100%;background:var(--cyan);width:0;transition:width .2s}.question{font-size:clamp(20px,4vw,28px);font-weight:bold;line-height:1.5;margin:20px 0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{padding:14px;border-radius:14px;background:#283954;color:white;border:1px solid #ffffff22;text-align:center;font-size:16px;cursor:pointer;min-height:58px}.answer:hover{border-color:var(--cyan)}.answer.correct{background:#15583f;border-color:var(--green)}.answer.wrong{background:#6a2631;border-color:var(--red)}.answer:disabled{cursor:default}.result{text-align:center}.result h2{color:var(--gold);font-size:30px}.hide{display:none}.village{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.building{border:1px solid #ffffff16;border-radius:16px;padding:16px;background:#ffffff08}.building .emoji{font-size:36px}.building h3{margin:8px 0}.building p{color:var(--muted);font-size:13px}ol{padding-right:22px;color:var(--muted)}.notice{font-size:13px;color:var(--muted);text-align:center;margin:18px 0}@media(max-width:520px){.answers{grid-template-columns:1fr}.stats{gap:6px}.stat{padding:10px}.village{grid-template-columns:1fr}header{padding:12px}}
+:root{--bg:#0b1220;--panel:#17243a;--panel2:#20324d;--gold:#f4c35e;--cyan:#5fd5e8;--blue:#3c91e6;--red:#e45b68;--green:#54c99a;--ink:#f3f6fb;--muted:#a9b7ca}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#344967 0,#111d31 42%,var(--bg) 80%);color:var(--ink);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(12px,3vw,34px);background:#08101ddd;border-bottom:1px solid #ffffff18;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{font-size:clamp(18px,3vw,25px);font-weight:900;color:var(--gold)}.brand small{display:block;font-size:10px;color:var(--muted);font-weight:400;letter-spacing:2px}
+.resources{display:flex;gap:8px}.pill{border:1px solid #ffffff22;background:#17263b;border-radius:20px;padding:8px 12px;font-weight:bold;font-size:13px}
+main{max-width:1180px;margin:auto;padding:18px 14px 40px}.hero{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:8px 0 18px}.hero h1{font-size:clamp(24px,4vw,34px);margin:0 0 6px}.hero p{color:var(--muted);margin:0;font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,.8fr);gap:14px;align-items:start}
+.panel{background:linear-gradient(150deg,#1d2e48,#142137);border:1px solid #ffffff1c;border-radius:20px;box-shadow:0 16px 36px #0004;overflow:hidden}
+.panelhead{padding:14px 17px;border-bottom:1px solid #ffffff16;display:flex;align-items:center;justify-content:space-between;gap:8px}.panelhead h2{font-size:16px;margin:0}.muted{color:var(--muted);font-size:12px}
+.mapwrap{padding:10px;position:relative;background:radial-gradient(ellipse at center,#263e58,#15263b 75%);min-height:430px}
+.map{width:100%;height:auto;display:block;max-height:570px}
+.land{fill:#314a5d;stroke:#9db2c2;stroke-width:2.5;stroke-linejoin:round;cursor:pointer;transition:filter .15s,stroke-width .15s}.land:hover{filter:brightness(1.25);stroke-width:4}.land.player{fill:#216bb1}.land.red{fill:#a63c50}.land.gold{fill:#99712b}.land.neutral{fill:#42596b}.land.selected{stroke:#fff4b5;stroke-width:5;filter:drop-shadow(0 0 8px #ffe18a)}
+.region-label{fill:white;font-size:13px;font-weight:bold;text-anchor:middle;pointer-events:none;text-shadow:0 2px 3px #000}.capital{fill:#ffdf8a;stroke:#fff;stroke-width:1.5;pointer-events:none}
+.maplegend{display:flex;gap:13px;flex-wrap:wrap;padding:0 14px 14px;color:var(--muted);font-size:12px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:5px}
+.side{display:flex;flex-direction:column;gap:14px}.players{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:12px}.playerbox{background:#ffffff09;border:1px solid #ffffff13;border-radius:13px;padding:10px 5px;text-align:center}.playerbox strong{display:block;font-size:13px}.playerbox span{font-size:11px;color:var(--muted)}.playerbox.active{outline:2px solid var(--gold);background:#f4c35e12}
+.action{padding:15px}.target{font-size:19px;font-weight:bold;margin:0 0 7px}.description{font-size:13px;color:var(--muted);line-height:1.7;margin:0 0 14px}.btn{border:0;border-radius:12px;padding:12px 15px;font-weight:bold;cursor:pointer;background:#30445f;color:white}.btn:disabled{opacity:.42;cursor:not-allowed}.btn.primary{background:linear-gradient(135deg,#f8d477,#dc9a35);color:#251a08}.btn.block{width:100%}.feed{padding:0 15px 15px;max-height:160px;overflow:auto;font-size:12px;color:var(--muted);line-height:1.8}.feed div{border-top:1px solid #ffffff10;padding:5px 0}
+.modal{position:fixed;inset:0;background:#050a13df;display:none;align-items:center;justify-content:center;padding:14px;z-index:10}.modal.show{display:flex}.quiz{width:min(560px,100%);background:linear-gradient(145deg,#243a56,#142238);border:1px solid #ffffff2b;border-radius:22px;padding:20px;box-shadow:0 25px 80px #0009}.quiztop{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.clock{font-size:23px;color:var(--gold);font-weight:bold}.qtext{font-size:clamp(19px,4vw,25px);line-height:1.5;margin:22px 0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px}.answer{background:#2d4562;color:white;border:1px solid #ffffff20;border-radius:12px;padding:13px 8px;min-height:52px;font-size:15px;cursor:pointer}.answer:disabled{cursor:default;opacity:.8}.answer.good{background:#155b43;border-color:#58d5a4}.answer.bad{background:#742d3d;border-color:#ff8793}.quizfoot{margin-top:15px;color:var(--muted);font-size:12px}
+.end{text-align:center;padding:18px}.end h2{color:var(--gold)}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.mapwrap{min-height:0}.hero{align-items:start;flex-direction:column}.side{display:grid;grid-template-columns:1fr 1fr}.side .panel:first-child{grid-column:1/-1}}
+@media(max-width:480px){header{height:60px}.pill{font-size:11px;padding:7px 9px}.side{display:flex}.mapwrap{padding:4px}.answers{grid-template-columns:1fr}.panelhead{padding:12px}.action{padding:13px}}
 </style></head>
-<body><header><div class="brand">⚔️ سيف المعرفة</div><div class="wallet">🪙 <span id="coins">120</span> ذهب</div></header><main>
-<section class="intro"><h1>مرحبًا أيها القائد!</h1><p>اختبر معرفتك، انتصر في الجولات، واجمع الذهب لتطوير مملكتك.</p></section>
-<div class="tabs"><button class="active" data-tab="arena">⚔️ ساحة المعرفة</button><button data-tab="village">🏰 قريتي</button><button data-tab="rank">🏆 الترتيب</button></div>
-<section id="arena"><div class="card" id="lobby"><div class="stats"><div class="stat"><strong>10</strong><span>أسئلة في الجولة</span></div><div class="stat"><strong>15 ثانية</strong><span>لكل سؤال</span></div><div class="stat"><strong>+ الذهب</strong><span>مكافأة الفوز</span></div></div><h2>ابدأ مبارزة معرفية</h2><p style="color:var(--muted);line-height:1.8">تواجه في هذا النموذج الأولي خصومًا تجريبيين. المباراة عبر الإنترنت مع لاعبين حقيقيين تحتاج إلى خادم ومزامنة مباشرة، وستُضاف في مرحلة لاحقة.</p><button class="btn primary" id="start">🚀 ابدأ المباراة</button></div>
-<div class="card" id="game"><div class="topline"><span id="round">السؤال 1 / 10</span><span>نقاطك: <b id="score">0</b></span><span class="timer" id="timer">15</span></div><div class="progress"><div id="bar"></div></div><div class="question" id="question"></div><div class="answers" id="answers"></div><p id="feedback" aria-live="polite"></p></div><div class="card result hide" id="result"></div></section>
-<section id="village" class="hide"><div class="card"><h2>🏰 قريتك</h2><p style="color:var(--muted)">استخدم الذهب الذي تجمعه لترقية المباني. تقدم محلي تجريبي على هذا الجهاز.</p><div class="village" id="buildings"></div></div></section>
-<section id="rank" class="hide"><div class="card"><h2>🏆 لوحة الترتيب التجريبية</h2><ol><li>قائد الحكمة — 2,450 نقطة</li><li>قرصان الألغاز — 2,180 نقطة</li><li>سيف الليل — 1,970 نقطة</li><li><b>أنت — <span id="rankscore">0</span> نقطة</b></li><li>بحّار المعرفة — 1,220 نقطة</li></ol><p style="color:var(--muted)">هذه أسماء ونتائج تجريبية وليست ترتيبًا عبر الإنترنت.</p></div></section><p class="notice">نسخة تجريبية أولية — لا يوجد حساب لاعب أو اتصال متعدد اللاعبين حقيقي حتى الآن.</p></main>
+<body>
+<header><div class="brand">⚔ قرصان المعرفة <small>KNOWLEDGE CONQUEST</small></div><div class="resources"><div class="pill">🪙 <span id="gold">120</span></div><div class="pill">🏆 <span id="score">0</span></div></div></header>
+<main>
+<div class="hero"><div><h1>معركة الأقاليم</h1><p>أجب بذكاء، هاجم الأراضي المجاورة، ووسّع مملكتك قبل منافسيك.</p></div><button class="btn" id="restart">↻ إعادة المعركة</button></div>
+<div class="layout">
+<section class="panel"><div class="panelhead"><h2>🗺 خريطة المملكة</h2><span class="muted" id="turnLabel">دورك الآن</span></div>
+<div class="mapwrap"><svg class="map" viewBox="0 0 620 470" role="img" aria-label="خريطة أقاليم اللعبة">
+<defs><filter id="shadow"><feGaussianBlur stdDeviation="3"/></filter></defs>
+<g stroke="#8ca6b9" stroke-width="5" opacity=".55" fill="none" stroke-linecap="round">
+<path d="M120 120 L260 95 L390 115 L505 170 M120 120 L95 260 L205 330 L340 350 L480 315 M260 95 L285 220 L390 115 M390 115 L430 230 L505 170 M285 220 L430 230 L480 315 M95 260 L285 220 L205 330 M205 330 L430 230"/>
+</g>
+<g id="territories">
+<path id="t0" class="land player" d="M52 80 L150 45 L210 83 L193 151 L113 174 L52 135 Z"/>
+<path id="t1" class="land neutral" d="M220 40 L310 38 L350 88 L315 151 L215 125 L210 83 Z"/>
+<path id="t2" class="land neutral" d="M365 58 L460 65 L535 125 L490 190 L405 171 L350 88 Z"/>
+<path id="t3" class="land neutral" d="M490 205 L570 190 L595 275 L520 315 L465 275 Z"/>
+<path id="t4" class="land neutral" d="M215 145 L315 160 L340 235 L260 275 L185 220 L193 151 Z"/>
+<path id="t5" class="land red" d="M350 100 L405 180 L465 205 L430 270 L345 255 L315 160 Z"/>
+<path id="t6" class="land neutral" d="M65 190 L185 220 L205 290 L145 350 L55 300 Z"/>
+<path id="t7" class="land neutral" d="M205 290 L260 275 L345 255 L365 330 L300 400 L205 370 L145 350 Z"/>
+<path id="t8" class="land gold" d="M430 280 L520 325 L500 410 L390 425 L365 330 Z"/>
+<path id="t9" class="land neutral" d="M75 320 L145 365 L205 385 L180 445 L85 430 L35 375 Z"/>
+<path id="t10" class="land neutral" d="M220 390 L300 410 L390 435 L345 465 L230 455 L180 445 Z"/>
+<path id="t11" class="land neutral" d="M510 90 L570 65 L605 115 L570 175 L535 125 Z"/>
+</g>
+<g class="region-label"><text x="125" y="112">الشمال</text><text x="270" y="94">الواحة</text><text x="430" y="119">الساحل</text><text x="535" y="255">الميناء</text><text x="260" y="213">الوسط</text><text x="390" y="205">الحصن</text><text x="120" y="270">الغابة</text><text x="275" y="340">الوادي</text><text x="445" y="365">الصحراء</text><text x="115" y="395">الجبل</text><text x="285" y="438">السهول</text><text x="560" y="122">الجزيرة</text></g>
+<g><circle class="capital" cx="125" cy="108" r="7"/><circle class="capital" cx="390" cy="205" r="7"/><circle class="capital" cx="445" cy="365" r="7"/></g>
+</svg></div>
+<div class="maplegend"><span><i class="dot" style="background:var(--blue)"></i>مملكتك</span><span><i class="dot" style="background:var(--red)"></i>الخصم الأحمر</span><span><i class="dot" style="background:#b78b36"></i>الخصم الذهبي</span><span><i class="dot" style="background:#526b80"></i>أراضٍ محايدة</span></div>
+</section>
+<aside class="side">
+<section class="panel"><div class="panelhead"><h2>👑 المتنافسون</h2><span class="muted">معركة تجريبية</span></div><div class="players">
+<div class="playerbox active" id="p0"><strong>🔵 أنت</strong><span id="p0count">1 إقليم</span></div><div class="playerbox" id="p1"><strong>🔴 القائد الأحمر</strong><span id="p1count">1 إقليم</span></div><div class="playerbox" id="p2"><strong>🟡 القائد الذهبي</strong><span id="p2count">1 إقليم</span></div>
+</div></section>
+<section class="panel"><div class="panelhead"><h2>🎯 أوامر المعركة</h2></div><div class="action"><p class="target" id="targetName">اختر إقليمًا على الخريطة</p><p class="description" id="targetDesc">يمكنك مهاجمة الأراضي المحايدة أو أراضي الخصم المتصلة بإقليم تملكه. انقر على إقليم لتحديده.</p><button class="btn primary block" id="attack" disabled>⚔ ابدأ الهجوم</button><p class="muted" style="margin:10px 0 0">الهجوم يحتاج إلى 2 إجابتين صحيحتين من 3 أسئلة.</p></div></section>
+<section class="panel"><div class="panelhead"><h2>📜 سجل الأحداث</h2></div><div class="feed" id="feed"><div>بدأت المعركة. سيطر على الأقاليم لتصبح القائد الأقوى.</div></div></section>
+</aside></div>
+<p class="muted" style="text-align:center;margin-top:18px">نموذج لعب فردي ضد خصمين تجريبيين — لا يوجد اتصال بلاعبين حقيقيين أو خادم متعدد اللاعبين في هذه المرحلة.</p>
+</main>
+<div class="modal" id="modal"><div class="quiz" id="quizbox"></div></div>
 <script>
-const questions=[{q:"ما عاصمة اليابان؟",a:["طوكيو","كيوتو","أوساكا","ناغويا"],c:0},{q:"كم عدد أضلاع المثلث؟",a:["2","3","4","5"],c:1},{q:"ما الكوكب المعروف بالكوكب الأحمر؟",a:["الزهرة","المشتري","المريخ","عطارد"],c:2},{q:"من مؤلف رواية البؤساء؟",a:["فيكتور هوغو","شكسبير","تولستوي","نجيب محفوظ"],c:0},{q:"ما أكبر محيط على الأرض؟",a:["الأطلسي","الهندي","المتجمد الشمالي","الهادئ"],c:3},{q:"كم دقيقة في ساعتين؟",a:["90","100","120","150"],c:2},{q:"ما الغاز الذي تمتصه النباتات في البناء الضوئي؟",a:["الأكسجين","ثاني أكسيد الكربون","النيتروجين","الهيدروجين"],c:1},{q:"في أي قارة تقع الجزائر؟",a:["آسيا","أوروبا","أفريقيا","أمريكا الجنوبية"],c:2},{q:"ما ناتج 9 × 7؟",a:["56","63","72","67"],c:1},{q:"ما أسرع حيوان بري؟",a:["الأسد","الحصان","الفهد","الغزال"],c:2},{q:"ما العنصر الكيميائي الذي رمزه O؟",a:["الذهب","الأكسجين","الحديد","الكربون"],c:1},{q:"كم عدد أيام السنة الكبيسة؟",a:["364","365","366","367"],c:2},{q:"ما اللغة الرسمية في البرازيل؟",a:["الإسبانية","البرتغالية","الفرنسية","الإنجليزية"],c:1},{q:"أي عضو يضخ الدم في جسم الإنسان؟",a:["الرئة","الكبد","القلب","الكلى"],c:2}];
-let coins=120,score=0,idx=0,remaining=15,interval=null,chosen=[],rankPoints=0;const $=id=>document.getElementById(id);
-document.querySelectorAll(".tabs button").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b===btn));["arena","village","rank"].forEach(t=>$(t).classList.toggle("hide",t!==btn.dataset.tab));}));
-function mix(arr){return arr.slice().sort(()=>Math.random()-.5)}
-$("start").onclick=()=>{chosen=mix(questions).slice(0,10);idx=0;score=0;$("score").textContent=score;$("lobby").style.display="none";$("result").classList.add("hide");$("game").style.display="block";loadQuestion()};
-function loadQuestion(){if(idx>=chosen.length){finish();return}remaining=15;$("timer").textContent=remaining;$("round").textContent="السؤال "+(idx+1)+" / "+chosen.length;$("bar").style.width=(idx/chosen.length*100)+"%";$("question").textContent=chosen[idx].q;$("feedback").textContent="";const area=$("answers");area.innerHTML="";chosen[idx].a.forEach((answer,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=answer;b.onclick=()=>answerQuestion(i,b);area.appendChild(b)});clearInterval(interval);interval=setInterval(()=>{remaining--;$("timer").textContent=remaining;if(remaining<=0){clearInterval(interval);reveal(-1)}},1000)}
-function answerQuestion(i,b){if(b.disabled)return;clearInterval(interval);const correct=chosen[idx].c;const earned=Math.max(10,remaining*5);if(i===correct){score+=earned;$("score").textContent=score;$("feedback").textContent="إجابة صحيحة! +"+earned+" نقطة";$("feedback").style.color="var(--green)"}else{$("feedback").textContent="إجابة غير صحيحة";$("feedback").style.color="var(--red)"}reveal(i)}
-function reveal(i){const correct=chosen[idx].c;document.querySelectorAll(".answer").forEach((b,n)=>{b.disabled=true;if(n===correct)b.classList.add("correct");if(n===i&&i!==correct)b.classList.add("wrong")});if(i===-1)$("feedback").textContent="انتهى الوقت! الإجابة: "+chosen[idx].a[correct];setTimeout(()=>{idx++;loadQuestion()},1300)}
-function finish(){clearInterval(interval);$("game").style.display="none";$("result").classList.remove("hide");const win=score>=350;const reward=win?60:25;coins+=reward;rankPoints+=score;$("coins").textContent=coins;$("rankscore").textContent=rankPoints;$("result").innerHTML="<h2>"+(win?"🏆 انتصار رائع!":"⚓ انتهت المباراة")+"</h2><p>نتيجتك: <b>"+score+"</b> نقطة من 10 أسئلة</p><p>مكافأتك: 🪙 <b>"+reward+"</b> ذهب</p><button class='btn primary' id='again'>مباراة جديدة</button> <button class='btn' id='back'>العودة للساحة</button>";$("again").onclick=$("start").onclick;$("back").onclick=()=>{$("result").classList.add("hide");$("lobby").style.display="block"};renderBuildings()}
-const structures=[{id:"tower",name:"برج الحكمة",emoji:"🔭",desc:"يزيد هيبة قريتك.",cost:70},{id:"library",name:"مكتبة المعرفة",emoji:"📚",desc:"موطن الأسئلة والأسرار.",cost:90},{id:"port",name:"ميناء القراصنة",emoji:"⛵",desc:"استعد لرحلات جديدة.",cost:120},{id:"castle",name:"القلعة",emoji:"🏰",desc:"رمز تقدمك ومملكتك.",cost:180}];let levels={tower:0,library:0,port:0,castle:0};
-function renderBuildings(){$("buildings").innerHTML="";structures.forEach(s=>{const level=levels[s.id],cost=s.cost*(level+1);const d=document.createElement("div");d.className="building";d.innerHTML="<div class='emoji'>"+s.emoji+"</div><h3>"+s.name+" — المستوى "+level+"</h3><p>"+s.desc+"</p><button class='btn primary' "+(coins<cost?"disabled":"")+">ترقية 🪙 "+cost+"</button>";d.querySelector("button").onclick=()=>{if(coins>=cost){coins-=cost;levels[s.id]++;$("coins").textContent=coins;renderBuildings()}};$("buildings").appendChild(d)})}renderBuildings();
+const qs=[
+["ما عاصمة كندا؟",["تورونتو","أوتاوا","فانكوفر","مونتريال"],1],
+["أي كوكب هو الأكبر في المجموعة الشمسية؟",["الأرض","زحل","المشتري","نبتون"],2],
+["من رسم لوحة الموناليزا؟",["فان غوخ","ليوناردو دافنشي","بيكاسو","مونيه"],1],
+["ما العنصر الذي رمزه Fe؟",["الحديد","الفلور","الفضة","الذهب"],0],
+["في أي قارة تقع الأرجنتين؟",["أفريقيا","آسيا","أوروبا","أمريكا الجنوبية"],3],
+["كم عدد أضلاع الشكل السداسي؟",["5","6","7","8"],1],
+["ما أطول نهر في أفريقيا؟",["الكونغو","النيل","النيجر","الزمبيزي"],1],
+["ما الحيوان المعروف بسفينة الصحراء؟",["الحصان","الجمل","اللاما","الغزال"],1],
+["ما اللغة الأكثر تحدثًا من حيث عدد الناطقين الأصليين؟",["الإنجليزية","الإسبانية","الصينية المندرينية","العربية"],2],
+["في أي عام انتهت الحرب العالمية الثانية؟",["1943","1944","1945","1946"],2],
+["ما العضو المسؤول أساسًا عن تنقية الدم؟",["القلب","الكليتان","الرئتان","المعدة"],1],
+["ما عاصمة أستراليا؟",["سيدني","ملبورن","كانبيرا","بيرث"],2],
+["كم دقيقة في اليوم؟",["1240","1440","1640","1200"],1],
+["ما أقرب نجم إلى الأرض؟",["الشمس","الشعرى","النسر الواقع","القنطور"],0],
+["ما أكبر قارة مساحة؟",["أفريقيا","أوروبا","آسيا","أمريكا الشمالية"],2]
+];
+const names=["الشمال","الواحة","الساحل","الميناء","الوسط","الحصن","الغابة","الوادي","الصحراء","الجبل","السهول","الجزيرة"];
+const adjacency=[[1,4,6],[0,2,4],[1,5,11],[5,8,11],[0,1,5,6,7],[2,3,4,7,8],[0,4,7,9],[4,5,6,8,9,10],[3,5,7,10],[6,7,10],[7,8,9],[2,3]];
+let owners=[0,-1,-1,-1,-1,1,-1,-1,2,-1,-1,-1],selected=-1,turn=0,gold=120,total=0,round=0,questionIndex=0,correct=0,timer=null,timeLeft=12,battleTarget=-1,used=[];
+const $=id=>document.getElementById(id);
+function log(s){const d=document.createElement("div");d.textContent=s;$("feed").prepend(d)}
+function owned(p){return owners.filter(x=>x===p).length}
+function connectedToPlayer(i,p){return adjacency[i].some(n=>owners[n]===p)}
+function render(){
+ owners.forEach((o,i)=>{const el=$("t"+i);el.setAttribute("class","land "+(o===0?"player":o===1?"red":o===2?"gold":"neutral")+(i===selected?" selected":""));el.onclick=()=>select(i)});
+ $("p0count").textContent=owned(0)+" أقاليم";$("p1count").textContent=owned(1)+" أقاليم";$("p2count").textContent=owned(2)+" أقاليم";
+ $("gold").textContent=gold;$("score").textContent=total;
+ $("p0").classList.toggle("active",turn===0);$("p1").classList.toggle("active",turn===1);$("p2").classList.toggle("active",turn===2);
+ $("turnLabel").textContent=turn===0?"دورك الآن":"دور الخصم";
+ if(selected>=0){$("targetName").textContent=names[selected];const owner=owners[selected];$("targetDesc").textContent=owner===0?"هذا الإقليم تحت سيطرتك. اختر إقليمًا مجاورًا للمتابعة.":owner===-1?"إقليم محايد — يمكن ضمه إذا كان متصلًا بأرض تملكها.": "يسيطر عليه "+(owner===1?"القائد الأحمر":"القائد الذهبي")+" — استعد لمواجهته.";$("attack").disabled=turn!==0||owner===0||!connectedToPlayer(selected,0)}
+ else {$("targetName").textContent="اختر إقليمًا على الخريطة";$("targetDesc").textContent="انقر على إقليم مجاور لأراضيك لتحديد هدف الهجوم.";$("attack").disabled=true}
+}
+function select(i){if(turn!==0)return;selected=i;render()}
+function startBattle(){if(selected<0||!connectedToPlayer(selected,0)||owners[selected]===0)return;battleTarget=selected;round=0;correct=0;used=[];showQuestion()}
+function nextQuestion(){if(round>=3){resolveBattle();return}let available=qs.map((q,i)=>i).filter(i=>!used.includes(i));let qid=available[Math.floor(Math.random()*available.length)];used.push(qid);const q=qs[qid];questionIndex=qid;timeLeft=12;
+$("quizbox").innerHTML="<div class='quiztop'><span>معركة السيطرة · السؤال "+(round+1)+" من 3</span><span class='clock' id='clock'>12</span></div><div class='qtext'>"+q[0]+"</div><div class='answers'>"+q[1].map((a,i)=>"<button class='answer' data-i='"+i+"'>"+a+"</button>").join("")+"</div><div class='quizfoot'>أجب بسرعة ودقة — تحتاج إلى إجابتين صحيحتين على الأقل للفوز بالهجوم.</div>";
+$("modal").classList.add("show");document.querySelectorAll(".answer").forEach(b=>b.onclick=()=>answer(+b.dataset.i));clearInterval(timer);timer=setInterval(()=>{timeLeft--;$("clock").textContent=timeLeft;if(timeLeft<=0){clearInterval(timer);answer(-1)}},1000)}
+function showQuestion(){nextQuestion()}
+function answer(i){clearInterval(timer);const q=qs[questionIndex];const buttons=document.querySelectorAll(".answer");buttons.forEach((b,n)=>{b.disabled=true;if(n===q[2])b.classList.add("good");if(n===i&&i!==q[2])b.classList.add("bad")});if(i===q[2]){correct++;total+=Math.max(10,timeLeft*2);gold+=2}setTimeout(()=>{round++;nextQuestion()},850)}
+function resolveBattle(){ $("modal").classList.remove("show");const target=battleTarget;if(correct>=2){owners[target]=0;gold+=15;log("⚔ نجحت في احتلال "+names[target]+" ("+correct+"/3 إجابات صحيحة).");}else{log("🛡 فشل الهجوم على "+names[target]+" — تحتاج إلى إجابتين صحيحتين.");}selected=-1;render();if(owned(0)>=7||owned(1)>=7||owned(2)>=7){endGame();return}turn=1;setTimeout(botTurn,900)}
+function botTurn(){const bot=turn;let candidates=owners.map((o,i)=>({o,i})).filter(x=>x.o!==bot&&connectedToPlayer(x.i,bot));if(candidates.length){const target=candidates[Math.floor(Math.random()*candidates.length)].i;owners[target]=bot;log((bot===1?"🔴 القائد الأحمر":"🟡 القائد الذهبي")+" استولى على "+names[target]+".");}else{log("مرّ دور الخصم دون توسع.");}render();if(owned(0)>=7||owned(1)>=7||owned(2)>=7){endGame();return}turn=bot===1?2:0;render()}
+function endGame(){turn=3;render();const winner=owned(0)>owned(1)&&owned(0)>owned(2)?"أنت":owned(1)>owned(2)?"القائد الأحمر":"القائد الذهبي";$("modal").classList.add("show");$("quizbox").innerHTML="<div class='end'><h2>🏆 انتهت المعركة</h2><p>الفائز: <b>"+winner+"</b></p><p>أقاليمك: "+owned(0)+" · الأحمر: "+owned(1)+" · الذهبي: "+owned(2)+"</p><button class='btn primary' id='again'>ابدأ معركة جديدة</button></div>";$("again").onclick=reset}
+function reset(){clearInterval(timer);owners=[0,-1,-1,-1,-1,1,-1,-1,2,-1,-1,-1];selected=-1;turn=0;total=0;gold=120;$("modal").classList.remove("show");$("feed").innerHTML="<div>بدأت معركة جديدة. اختر إقليمًا مجاورًا وابدأ الهجوم.</div>";render()}
+$("attack").onclick=startBattle;$("restart").onclick=reset;render();
 </script></body></html>
