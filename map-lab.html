@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قرصان المعرفة — مختبر خريطة العالم</title>
+<style>
+:root{--ink:#29251e;--gold:#d7b46a;--paper:#ead9ad;--sea:#19364a;--sea2:#244b60}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#263f52,#101d2a 72%);font-family:Tahoma,Arial,sans-serif;color:#f7eedb;min-height:100vh}
+header{padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #ffffff22;background:#0b1722cc}
+h1{font-size:clamp(20px,3vw,30px);margin:0;color:#f0d18c}.sub{color:#b8c4c6;font-size:13px;margin-top:5px}
+.pill{border:1px solid #987b48;border-radius:30px;padding:8px 13px;color:#f0d18c;font-size:13px}
+main{max-width:1400px;margin:auto;padding:18px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px}
+.map-panel,.side{border:1px solid #b89a6244;border-radius:17px;background:linear-gradient(145deg,#20384a,#142737);box-shadow:0 16px 38px #0005;overflow:hidden}
+.map-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid #ffffff18}
+.map-head strong{color:#f1d99f}.tools{display:flex;gap:7px}
+button{border:1px solid #a58b5a;background:#344b59;color:#f8edcf;border-radius:9px;padding:8px 12px;font-weight:bold;cursor:pointer}
+button:hover{background:#526979}
+#map{width:100%;height:auto;display:block;background:#1c4055;touch-action:none}
+.ocean-grid{fill:none;stroke:#8eafbd;stroke-opacity:.14;stroke-width:.8;stroke-dasharray:3 5}
+.country{stroke:#65563b;stroke-width:.65;vector-effect:non-scaling-stroke;cursor:pointer;transition:filter .12s,stroke-width .12s}
+.country:hover{filter:brightness(1.18);stroke:#fff0c2;stroke-width:1.6}
+.country.selected{stroke:#fff3c4;stroke-width:2.5;filter:brightness(1.2)}
+.region-label{font: bold 13px Tahoma,Arial;fill:#f9edcf;text-anchor:middle;paint-order:stroke;stroke:#273747;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.side{padding:17px}
+.side h2{font-size:18px;margin:0 0 13px;color:#f1d99f}
+.legend{display:grid;gap:10px;margin-bottom:20px}
+.legend-row{display:flex;align-items:center;gap:9px;font-size:13px;color:#e4e0d4}
+.swatch{width:16px;height:16px;border:1px solid #ffffff66;border-radius:4px;flex:none}
+.info{border-top:1px solid #ffffff20;padding-top:15px;margin-top:14px}
+.country-name{font-size:23px;color:#fff0c5;font-weight:bold;margin:5px 0}
+.meta{font-size:13px;color:#b8c4c6;line-height:1.8}
+#status{font-size:12px;color:#c7d3d4;margin-top:15px;line-height:1.7}
+.foot{font-size:11px;color:#9eafb4;text-align:center;padding:14px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:14px}.side h2{grid-column:1/-1}.info{border-top:0;border-right:1px solid #ffffff20;padding:0 14px 0 0;margin:0}.legend{margin:0}}
+@media(max-width:520px){header{padding:13px}.pill{display:none}main{padding:9px}.map-head{flex-wrap:wrap}.side{display:block}.info{border-right:0;border-top:1px solid #ffffff20;padding:14px 0 0;margin-top:14px}.region-label{font-size:10px}}
+</style>
+</head>
+<body>
+<header><div><h1>⚔️ قرصان المعرفة — خريطة العالم</h1><div class="sub">مختبر الخريطة الكلاسيكية ثنائية الأبعاد · نموذج تفاعلي أولي</div></div><div class="pill">15 إقليمًا · 3 لاعبين</div></header>
+<main><div class="layout">
+<section class="map-panel"><div class="map-head"><strong>خريطة الأقاليم</strong><div class="tools"><button id="zoomIn">＋ تكبير</button><button id="zoomOut">－ تصغير</button><button id="reset">إعادة الضبط</button></div></div><svg id="map" viewBox="0 0 1100 560" role="img" aria-label="خريطة عالم تفاعلية مقسمة إلى خمسة عشر إقليما"><defs><pattern id="paper" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#d8c394"/><path d="M0 2L8 1M1 7L6 6" stroke="#a99161" stroke-opacity=".18" stroke-width=".5"/></pattern><filter id="shadow"><feGaussianBlur stdDeviation="3"/></filter></defs><rect width="1100" height="560" fill="#1b4055"/><g id="graticule"></g><g id="world"></g><g id="labels"></g></svg><div class="foot">حدود الدول الجغرافية من Natural Earth · الخريطة مرسومة بأسلوب خاص للعبة</div></section>
+<aside class="side"><div><h2>مفتاح السيطرة</h2><div class="legend">
+<div class="legend-row"><span class="swatch" style="background:#b85c4c"></span>القائد — أنت</div>
+<div class="legend-row"><span class="swatch" style="background:#527fa5"></span>الخصم الأول</div>
+<div class="legend-row"><span class="swatch" style="background:#c39a43"></span>الخصم الثاني</div>
+<div class="legend-row"><span class="swatch" style="background:#c9bd9d"></span>إقليم محايد</div></div>
+<div class="meta">انقر على أي دولة لمعرفة اسمها والإقليم الذي تنتمي إليه. يمكن تكبير الخريطة وسحبها لاستكشاف المناطق.</div></div>
+<div class="info"><h2>الدولة المحددة</h2><div id="country" class="country-name">—</div><div id="region" class="meta">اختر دولة من الخريطة</div><div id="owner" class="meta"></div><div id="status">جارٍ تحميل الحدود الجغرافية...</div></div></aside>
+</div></main>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script>
+(async()=>{
+const svg=d3.select("#map"), world=svg.select("#world"), labels=svg.select("#labels");
+const width=1100,height=560;
+const colors=["#b85c4c","#527fa5","#c39a43","#c9bd9d"];
+const names=["أمريكا الشمالية","أمريكا الوسطى والكاريبي","شمال أمريكا الجنوبية","جنوب أمريكا الجنوبية","أوروبا الغربية","أوروبا الشرقية","شمال أفريقيا","غرب ووسط أفريقيا","شرق وجنوب أفريقيا","الشرق الأوسط","آسيا الوسطى","جنوب آسيا","شرق آسيا","جنوب شرق آسيا","أوقيانوسيا"];
+function regionOf(p){
+ const s=p.SUBREGION||"", c=p.CONTINENT||"";
+ if(s==="Northern America")return 0;
+ if(s==="Central America"||s==="Caribbean")return 1;
+ if(c==="South America")return (p.LATITUDE||0)>-12?2:3;
+ if(s==="Western Europe")return 4;
+ if(s==="Eastern Europe")return 5;
+ if(s==="Northern Africa")return 6;
+ if(s==="Western Africa"||s==="Middle Africa")return 7;
+ if(s==="Eastern Africa"||s==="Southern Africa")return 8;
+ if(s==="Western Asia")return 9;
+ if(s==="Central Asia")return 10;
+ if(s==="Southern Asia")return 11;
+ if(s==="Eastern Asia")return 12;
+ if(s==="South-Eastern Asia")return 13;
+ if(c==="Oceania")return 14;
+ return c==="Africa"?7:c==="Europe"?5:c==="Asia"?9:c==="North America"?0:c==="South America"?3:14;
+}
+function ownerOf(i){if(i===0||i===1)return 0;if(i===5||i===6)return 1;if(i===12||i===13)return 2;return 3}
+try{
+ const url="https://raw.githubusercontent.com/BenPortner/geojson-atlas/main/geojson/natural_earth/world/50m/ne_50m_admin_0_countries.geojson";
+ const data=await (await fetch(url)).json();
+ const features=data.features.filter(f=>f.geometry&&f.properties);
+ const projection=d3.geoNaturalEarth1().fitExtent([[25,28],[1075,530]],{type:"FeatureCollection",features});
+ const path=d3.geoPath(projection);
+ const gr=d3.geoGraticule10();
+ svg.select("#graticule").append("path").datum(gr).attr("d",path).attr("class","ocean-grid");
+ const groups=d3.group(features,f=>regionOf(f.properties));
+ const regionColors=new Map([...groups.keys()].map(i=>[i,colors[ownerOf(i)]]));
+ world.selectAll("path").data(features).join("path")
+ .attr("class","country").attr("d",path)
+ .attr("fill",d=>regionColors.get(regionOf(d.properties))||colors[3])
+ .on("click",(event,d)=>{
+  world.selectAll(".country").classed("selected",false);
+  d3.select(event.currentTarget).classed("selected",true);
+  const p=d.properties, idx=regionOf(p), own=ownerOf(idx);
+  document.getElementById("country").textContent=p.NAME_AR||p.NAME||p.ADMIN||"دولة غير معروفة";
+  document.getElementById("region").textContent="الإقليم: "+names[idx];
+  document.getElementById("owner").textContent="يسيطر عليه: "+["أنت","الخصم الأول","الخصم الثاني","محايد"][own];
+ });
+ const centers=[
+ [-102,42],[-86,13],[-62,-4],[-60,-35],[-3,51],[25,51],[18,22],[-2,2],[34,-12],[46,30],[66,43],[79,22],[111,35],[118,4],[137,-25]
+ ];
+ labels.selectAll("text").data(centers.map((c,i)=>({c,i}))).join("text")
+ .attr("class","region-label").attr("x",d=>projection(d.c)[0]).attr("y",d=>projection(d.c)[1]).text(d=>names[d.i]);
+ const zoom=d3.zoom().scaleExtent([1,7]).on("zoom",e=>{world.attr("transform",e.transform);labels.attr("transform",e.transform);});
+ svg.call(zoom);
+ document.getElementById("zoomIn").onclick=()=>svg.transition().call(zoom.scaleBy,1.35);
+ document.getElementById("zoomOut").onclick=()=>svg.transition().call(zoom.scaleBy,0.74);
+ document.getElementById("reset").onclick=()=>svg.transition().call(zoom.transform,d3.zoomIdentity);
+ document.getElementById("status").textContent="تم تحميل "+features.length+" شكلًا جغرافيًا للدول. الأقاليم الخمسة عشر قابلة للاستكشاف.";
+}catch(e){document.getElementById("status").textContent="تعذر تحميل بيانات الخريطة. تحقق من الاتصال بالإنترنت ثم أعد فتح الصفحة.";}
+})();
+</script></body></html>
