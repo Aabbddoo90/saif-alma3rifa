@@ -100,7 +100,7 @@ try{
  ];
  labels.selectAll("text").data(centers.map((c,i)=>({c,i}))).join("text")
  .attr("class","region-label").attr("x",d=>projection(d.c)[0]).attr("y",d=>projection(d.c)[1]).text(d=>names[d.i]);
- const zoom=d3.zoom().scaleExtent([1,7]).on("zoom",e=>world.attr("transform",e.transform),);
+ const zoom=d3.zoom().scaleExtent([1,7]).on("zoom",e=>{world.attr("transform",e.transform);labels.attr("transform",e.transform);});
  svg.call(zoom);
  document.getElementById("zoomIn").onclick=()=>svg.transition().call(zoom.scaleBy,1.35);
  document.getElementById("zoomOut").onclick=()=>svg.transition().call(zoom.scaleBy,0.74);
